@@ -40,7 +40,10 @@ mod tests {
             recovery: RecoveryConfig::default(),
         };
 
-        assert_eq!(resolve_target_input_source(&config, &safari()), Some("safari".to_string()));
+        assert_eq!(
+            resolve_target_input_source(&config, &safari()),
+            Some("safari".to_string())
+        );
     }
 
     #[test]
@@ -57,7 +60,10 @@ mod tests {
             recovery: RecoveryConfig::default(),
         };
 
-        assert_eq!(resolve_target_input_source(&config, &safari()), Some("default".to_string()));
+        assert_eq!(
+            resolve_target_input_source(&config, &safari()),
+            Some("default".to_string())
+        );
     }
 
     #[test]

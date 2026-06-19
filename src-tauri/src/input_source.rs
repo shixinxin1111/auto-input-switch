@@ -63,8 +63,8 @@ pub fn list_input_sources() -> AppResult<Vec<InputSource>> {
         let Some(id) = get_string_property(source, unsafe { kTISPropertyInputSourceID }) else {
             continue;
         };
-        let name =
-            get_string_property(source, unsafe { kTISPropertyLocalizedName }).unwrap_or_else(|| id.clone());
+        let name = get_string_property(source, unsafe { kTISPropertyLocalizedName })
+            .unwrap_or_else(|| id.clone());
         if !seen_ids.insert(id.clone()) || !seen_names.insert(name.clone()) {
             continue;
         }
@@ -124,7 +124,9 @@ pub fn select_input_source(input_source_id: &str) -> AppResult<()> {
     if status == 0 {
         Ok(())
     } else {
-        Err(AppError::MacOs(format!("切换输入法失败，OSStatus={status}")))
+        Err(AppError::MacOs(format!(
+            "切换输入法失败，OSStatus={status}"
+        )))
     }
 }
 
@@ -147,8 +149,10 @@ fn is_enabled_keyboard_input_source(input_source: TisInputSourceRef) -> bool {
     category.as_deref() == Some(keyboard_category.as_str())
         && get_bool_property(input_source, unsafe { kTISPropertyInputSourceIsEnabled })
             .unwrap_or(false)
-        && get_bool_property(input_source, unsafe { kTISPropertyInputSourceIsSelectCapable })
-            .unwrap_or(false)
+        && get_bool_property(input_source, unsafe {
+            kTISPropertyInputSourceIsSelectCapable
+        })
+        .unwrap_or(false)
 }
 
 fn get_string_property(input_source: TisInputSourceRef, key: CFStringRef) -> Option<String> {
@@ -175,6 +179,7 @@ fn get_bool_property(input_source: TisInputSourceRef, key: CFStringRef) -> Optio
         return None;
     }
 
-    let boolean = unsafe { CFBoolean::wrap_under_get_rule(value as core_foundation::boolean::CFBooleanRef) };
+    let boolean =
+        unsafe { CFBoolean::wrap_under_get_rule(value as core_foundation::boolean::CFBooleanRef) };
     Some(bool::from(boolean))
 }

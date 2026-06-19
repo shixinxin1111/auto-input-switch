@@ -3,14 +3,11 @@ use std::process::Command;
 use tauri::{AppHandle, State};
 
 use crate::{
-    accessibility,
-    app_monitor,
+    accessibility, app_monitor,
     app_state::SharedAppState,
     config,
     error::{AppError, AppResult},
-    input_source,
-    installed_apps,
-    main_thread,
+    input_source, installed_apps, main_thread,
     types::{AccessibilityStatus, AppConfig, InputSource, InstalledApp, RunningApp},
 };
 
@@ -66,6 +63,8 @@ pub fn get_accessibility_status() -> AppResult<AccessibilityStatus> {
 
 #[tauri::command]
 pub fn open_accessibility_settings() -> AppResult<()> {
+    accessibility::request_accessibility_permission_prompt();
+
     let status = Command::new("open")
         .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
         .status()?;
@@ -73,8 +72,27 @@ pub fn open_accessibility_settings() -> AppResult<()> {
     if status.success() {
         Ok(())
     } else {
-        Err(AppError::MacOs("无法打开辅助功能设置，请手动进入系统设置。".to_string()))
+        Err(AppError::MacOs(
+            "无法打开辅助功能设置，请手动进入系统设置。".to_string(),
+        ))
     }
+}
+
+#[tauri::command]
+pub fn reset_accessibility_permission(app_handle: AppHandle) -> AppResult<()> {
+    let identifier = app_handle.config().identifier.clone();
+    let status = Command::new("tccutil")
+        .args(["reset", "Accessibility", &identifier])
+        .status()?;
+
+    if !status.success() {
+        return Err(AppError::MacOs(
+            "无法重置辅助功能权限，请手动删除旧授权项。".to_string(),
+        ));
+    }
+
+    accessibility::request_accessibility_permission_prompt();
+    open_accessibility_settings()
 }
 
 #[tauri::command]

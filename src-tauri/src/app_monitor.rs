@@ -1,9 +1,6 @@
 use std::{ffi::CStr, os::raw::c_char};
 
-use objc::{
-    class, msg_send, sel, sel_impl,
-    runtime::Object,
-};
+use objc::{class, msg_send, runtime::Object, sel, sel_impl};
 
 use crate::{
     error::{AppError, AppResult},

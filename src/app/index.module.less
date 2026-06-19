@@ -3,49 +3,22 @@
   background: #f3f5f8;
 }
 
-.sider {
-  padding: 24px 16px;
-  background: #ffffff;
-  border-right: 1px solid rgba(29, 33, 41, 0.08);
-}
-
-.logoBox {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  text-align: center;
-}
-
-.logo {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 16px;
-  color: #ffffff;
-  font-size: 26px;
-  font-weight: 700;
-  background: linear-gradient(145deg, #1d72ff 0%, #0f3cc9 100%);
-  box-shadow: 0 12px 24px rgba(15, 60, 201, 0.22);
-}
-
 .content {
-  padding: 24px 28px;
+  padding: 18px 20px;
   overflow: auto;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 14px;
+  align-items: center;
+  margin-bottom: 10px;
 }
 
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .loading {
@@ -56,12 +29,32 @@
 }
 
 :global(.panel-card) {
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(29, 33, 41, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(29, 33, 41, 0.05);
 }
 
 :global(.panel-card .arco-card-body) {
-  padding: 18px;
+  padding: 14px 16px;
+}
+
+:global(.panel-card .arco-typography) {
+  margin: 0;
+}
+
+:global(.compact-table .arco-table-th) {
+  padding: 8px 12px;
+}
+
+:global(.compact-table .arco-table-td) {
+  padding: 7px 12px;
+}
+
+:global(.compact-table .arco-empty) {
+  padding: 22px 0;
+}
+
+:global(.compact-select) {
+  min-height: 30px;
 }
 
 :global(.mono-text) {

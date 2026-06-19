@@ -2,7 +2,8 @@ use std::{ffi::c_void, path::Path, ptr};
 
 use core_foundation::{
     base::{CFRelease, CFTypeRef, TCFType},
-    dictionary::CFDictionaryRef,
+    boolean::CFBoolean,
+    dictionary::{CFDictionary, CFDictionaryRef},
     string::CFString,
 };
 use core_graphics::{
@@ -62,6 +63,14 @@ pub fn accessibility_status() -> AccessibilityStatus {
     }
 }
 
+pub fn request_accessibility_permission_prompt() -> bool {
+    let key = CFString::new("AXTrustedCheckOptionPrompt");
+    let value = CFBoolean::true_value();
+    let options = CFDictionary::from_CFType_pairs(&[(key.as_CFType(), value.as_CFType())]);
+
+    unsafe { AXIsProcessTrustedWithOptions(options.as_concrete_TypeRef()) }
+}
+
 fn find_app_bundle_path(executable_path: &Path) -> Option<String> {
     executable_path
         .ancestors()
@@ -76,8 +85,8 @@ fn find_app_bundle_path(executable_path: &Path) -> Option<String> {
 pub fn current_mouse_location() -> AppResult<CGPoint> {
     let source = CGEventSource::new(CGEventSourceStateID::HIDSystemState)
         .map_err(|_| AppError::MacOs("无法创建鼠标事件源".to_string()))?;
-    let event = CGEvent::new(source)
-        .map_err(|_| AppError::MacOs("无法读取当前鼠标位置".to_string()))?;
+    let event =
+        CGEvent::new(source).map_err(|_| AppError::MacOs("无法读取当前鼠标位置".to_string()))?;
     Ok(event.location())
 }
 
@@ -129,12 +138,14 @@ pub fn focused_element_snapshot(pid: i32) -> AppResult<Option<FocusSnapshot>> {
 fn copy_string_attribute(element: AxUiElementRef, attribute: &str) -> Option<String> {
     let attr = CFString::new(attribute);
     let mut value: CFTypeRef = ptr::null();
-    let status = unsafe { AXUIElementCopyAttributeValue(element, attr.as_concrete_TypeRef(), &mut value) };
+    let status =
+        unsafe { AXUIElementCopyAttributeValue(element, attr.as_concrete_TypeRef(), &mut value) };
     if status != AX_SUCCESS || value.is_null() {
         return None;
     }
 
-    let text = unsafe { CFString::wrap_under_get_rule(value as core_foundation::string::CFStringRef) };
+    let text =
+        unsafe { CFString::wrap_under_get_rule(value as core_foundation::string::CFStringRef) };
     let result = text.to_string();
     unsafe { CFRelease(value) };
     Some(result)

@@ -13,10 +13,11 @@
     "windows": [
       {
         "title": "自动切换输入法",
-        "width": 980,
-        "height": 680,
-        "minWidth": 860,
-        "minHeight": 560
+        "width": 760,
+        "height": 520,
+        "minWidth": 680,
+        "minHeight": 460,
+        "visible": false
       }
     ],
     "security": {
@@ -26,6 +27,9 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg"],
-    "icon": ["icons/icon.icns"]
+    "icon": ["icons/icon.icns"],
+    "macOS": {
+      "signingIdentity": "-"
+    }
   }
 }

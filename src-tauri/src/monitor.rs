@@ -7,13 +7,8 @@ use std::{
 use tauri::AppHandle;
 
 use crate::{
-    accessibility,
-    app_monitor,
-    app_state::AppState,
-    input_source,
-    main_thread,
-    recovery::RecoveryTrigger,
-    rule_engine,
+    accessibility, app_monitor, app_state::AppState, input_source, main_thread,
+    recovery::RecoveryTrigger, rule_engine,
 };
 
 pub fn start_monitor_loop(state: Arc<AppState>, app_handle: AppHandle) {
@@ -54,9 +49,9 @@ fn handle_frontmost_app_change(state: &Arc<AppState>, app_handle: &AppHandle, no
             Ok(current) => current,
             Err(_) => return,
         };
-        let changed = current
-            .as_ref()
-            .is_none_or(|current_app| current_app.bundle_id != app.bundle_id || current_app.pid != app.pid);
+        let changed = current.as_ref().is_none_or(|current_app| {
+            current_app.bundle_id != app.bundle_id || current_app.pid != app.pid
+        });
         if changed {
             *current = Some(app.clone());
         }
@@ -82,7 +77,9 @@ fn handle_focus_probe(
     last_signature: Option<String>,
 ) -> Option<String> {
     let app = state.current_app.lock().ok()?.clone()?;
-    let snapshot = accessibility::focused_element_snapshot(app.pid).ok().flatten()?;
+    let snapshot = accessibility::focused_element_snapshot(app.pid)
+        .ok()
+        .flatten()?;
     let signature = format!(
         "{:?}|{:?}|{:?}|{:?}",
         snapshot.role, snapshot.subrole, snapshot.title, snapshot.description
@@ -133,7 +130,14 @@ fn handle_mouse_leave_probe(
         .unwrap_or(false);
     *last_mouse_point = Some(point);
 
-    if moved_far_enough && state.last_target_input_source_id.lock().ok().and_then(|target| target.clone()).is_some() {
+    if moved_far_enough
+        && state
+            .last_target_input_source_id
+            .lock()
+            .ok()
+            .and_then(|target| target.clone())
+            .is_some()
+    {
         recovery.trigger(RecoveryTrigger::MouseLeftPasswordField, now);
     }
 }

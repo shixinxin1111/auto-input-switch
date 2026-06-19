@@ -19,8 +19,10 @@ export function App() {
   const {
     status,
     loading: permissionLoading,
+    resetting: permissionResetting,
     refresh: refreshPermission,
     openSettings,
+    resetPermission,
   } = useAccessibilityStatus();
   const {
     installedApps,
@@ -48,17 +50,10 @@ export function App() {
 
   return (
     <Layout className={styles.shell}>
-      <Layout.Sider className={styles.sider} width={168}>
-        <div className={styles.logoBox}>
-          <div className={styles.logo}>⇧</div>
-          <Typography.Title heading={6}>自动切换输入法</Typography.Title>
-        </div>
-      </Layout.Sider>
-
       <Layout.Content className={styles.content}>
         <div className={styles.header}>
           <div>
-            <Typography.Title heading={4}>自定义规则</Typography.Title>
+            <Typography.Title heading={5}>自动切换输入法</Typography.Title>
           </div>
           <Button size="small" icon={<IconRefresh />} loading={saving} onClick={handleRefreshAll}>
             刷新
@@ -69,8 +64,10 @@ export function App() {
           <PermissionCard
             status={status}
             loading={permissionLoading}
+            resetting={permissionResetting}
             onRefresh={refreshPermission}
             onOpenSettings={openSettings}
+            onResetPermission={resetPermission}
           />
           <GlobalRuleCard
             config={config}

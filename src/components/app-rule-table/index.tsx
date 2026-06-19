@@ -1,8 +1,23 @@
-import { useMemo, useState } from 'react';
-import { Button, Card, Empty, Modal, Popconfirm, Select, Space, Table, Typography } from '@arco-design/web-react';
-import { IconDelete, IconPlus } from '@arco-design/web-react/icon';
-import type { TableColumnProps } from '@arco-design/web-react';
-import type { AppConfig, AppRule, InputSource, InstalledApp } from '../../types';
+import { useMemo, useState } from "react";
+import {
+  Button,
+  Card,
+  Empty,
+  Modal,
+  Popconfirm,
+  Select,
+  Space,
+  Table,
+  Typography,
+} from "@arco-design/web-react";
+import { IconDelete, IconPlus } from "@arco-design/web-react/icon";
+import type { TableColumnProps } from "@arco-design/web-react";
+import type {
+  AppConfig,
+  AppRule,
+  InputSource,
+  InstalledApp,
+} from "../../types";
 
 interface AppRuleTableProps {
   config: AppConfig;
@@ -40,12 +55,16 @@ export function AppRuleTable({
     [config.appRules, installedAppMap],
   );
   const selectableApps = useMemo(() => {
-    const selectedBundleIds = new Set(config.appRules.map((rule) => rule.bundleId));
+    const selectedBundleIds = new Set(
+      config.appRules.map((rule) => rule.bundleId),
+    );
     return installedApps.filter((app) => !selectedBundleIds.has(app.bundleId));
   }, [config.appRules, installedApps]);
 
   const setAppInputSource = (rule: AppRule, inputSourceId?: string) => {
-    const remainingRules = config.appRules.filter((item) => item.bundleId !== rule.bundleId);
+    const remainingRules = config.appRules.filter(
+      (item) => item.bundleId !== rule.bundleId,
+    );
 
     if (!inputSourceId) {
       onChange({ ...config, appRules: remainingRules });
@@ -61,12 +80,15 @@ export function AppRuleTable({
   };
 
   const addSelectedApp = () => {
-    const selectedApp = selectableApps.find((app) => app.bundleId === selectedBundleId);
+    const selectedApp = selectableApps.find(
+      (app) => app.bundleId === selectedBundleId,
+    );
     if (!selectedApp) {
       return;
     }
 
-    const fallbackInputSourceId = config.defaultInputSourceId || inputSources[0]?.id;
+    const fallbackInputSourceId =
+      config.defaultInputSourceId || inputSources[0]?.id;
     if (!fallbackInputSourceId) {
       return;
     }
@@ -90,14 +112,16 @@ export function AppRuleTable({
   const removeRule = (rule: AppRule) => {
     onChange({
       ...config,
-      appRules: config.appRules.filter((item) => item.bundleId !== rule.bundleId),
+      appRules: config.appRules.filter(
+        (item) => item.bundleId !== rule.bundleId,
+      ),
     });
   };
 
   const columns: TableColumnProps<AppRule>[] = [
     {
-      title: '应用程序',
-      dataIndex: 'appName',
+      title: "应用程序",
+      dataIndex: "appName",
       render: (_, record) => (
         <Space size={10}>
           <div className="app-name-icon">{record.appName.slice(0, 1)}</div>
@@ -106,11 +130,12 @@ export function AppRuleTable({
       ),
     },
     {
-      title: '固定输入法',
-      dataIndex: 'inputSourceId',
+      title: "固定输入法",
+      dataIndex: "inputSourceId",
       width: 280,
       render: (_, record) => (
         <Select
+          size="small"
           value={record.inputSourceId}
           onChange={(inputSourceId) => setAppInputSource(record, inputSourceId)}
         >
@@ -123,11 +148,16 @@ export function AppRuleTable({
       ),
     },
     {
-      title: '',
+      title: "",
       width: 56,
       render: (_, record) => (
         <Popconfirm title="删除这条 APP 规则？" onOk={() => removeRule(record)}>
-          <Button size="mini" status="danger" type="text" icon={<IconDelete />} />
+          <Button
+            size="mini"
+            status="danger"
+            type="text"
+            icon={<IconDelete />}
+          />
         </Popconfirm>
       ),
     },
@@ -135,10 +165,13 @@ export function AppRuleTable({
 
   return (
     <Card className="panel-card" bordered={false}>
-      <Space direction="vertical" size={12} style={{ width: '100%' }}>
-        <Space align="center" style={{ justifyContent: 'space-between', width: '100%' }}>
+      <Space direction="vertical" size={8} style={{ width: "100%" }}>
+        <Space
+          align="center"
+          style={{ justifyContent: "space-between", width: "100%" }}
+        >
           <div>
-            <Typography.Title heading={6}>APP 固定输入法</Typography.Title>
+            <Typography.Text bold>APP 固定输入法</Typography.Text>
           </div>
           <Button
             type="primary"
@@ -152,6 +185,7 @@ export function AppRuleTable({
         </Space>
 
         <Table
+          className="compact-table"
           rowKey="bundleId"
           columns={columns}
           data={selectedRules}
@@ -175,6 +209,7 @@ export function AppRuleTable({
         }}
       >
         <Select
+          size="small"
           showSearch
           loading={installedAppsLoading}
           placeholder="搜索已安装 APP"
@@ -182,7 +217,7 @@ export function AppRuleTable({
           onChange={setSelectedBundleId}
           filterOption={(inputValue, option) => {
             const optionProps = option as { props?: { children?: string } };
-            return String(optionProps.props?.children || '')
+            return String(optionProps.props?.children || "")
               .toLowerCase()
               .includes(inputValue.toLowerCase());
           }}
