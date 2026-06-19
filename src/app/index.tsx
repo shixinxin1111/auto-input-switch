@@ -48,17 +48,10 @@ export function App() {
 
   return (
     <Layout className={styles.shell}>
-      <Layout.Sider className={styles.sider} width={224}>
+      <Layout.Sider className={styles.sider} width={168}>
         <div className={styles.logoBox}>
-          <div className={styles.logo}>⌘</div>
-          <Typography.Title heading={5}>自动切换输入法</Typography.Title>
-          <Typography.Text type="secondary">Tauri 最小功能版</Typography.Text>
-        </div>
-
-        <div className={styles.sideHint}>
-          <Typography.Text type="secondary">
-            当前策略会在 APP 激活、鼠标离开密码框、焦点变化时尝试恢复指定输入法。
-          </Typography.Text>
+          <div className={styles.logo}>⇧</div>
+          <Typography.Title heading={6}>自动切换输入法</Typography.Title>
         </div>
       </Layout.Sider>
 
@@ -66,11 +59,8 @@ export function App() {
         <div className={styles.header}>
           <div>
             <Typography.Title heading={4}>自定义规则</Typography.Title>
-            <Typography.Text type="secondary">
-              给所有 APP 统一设置输入法，或为特殊 APP 单独固定输入法。
-            </Typography.Text>
           </div>
-          <Button icon={<IconRefresh />} loading={saving} onClick={handleRefreshAll}>
+          <Button size="small" icon={<IconRefresh />} loading={saving} onClick={handleRefreshAll}>
             刷新
           </Button>
         </div>

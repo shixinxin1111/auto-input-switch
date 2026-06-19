@@ -16,13 +16,10 @@ export function GlobalRuleCard({
 }: GlobalRuleCardProps) {
   return (
     <Card className="panel-card" bordered={false}>
-      <Space direction="vertical" size={16} style={{ width: '100%' }}>
+      <Space direction="vertical" size={10} style={{ width: '100%' }}>
         <Space align="center" style={{ justifyContent: 'space-between', width: '100%' }}>
           <div>
             <Typography.Title heading={6}>全局规则</Typography.Title>
-            <Typography.Text type="secondary">
-              没有单独配置的 APP 会使用这里指定的输入法。
-            </Typography.Text>
           </div>
           <Switch
             checked={config.enabled}

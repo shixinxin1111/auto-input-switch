@@ -1,0 +1,67 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="170" y1="118" x2="854" y2="906" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18D6C0" />
+      <stop offset="0.48" stop-color="#176BFF" />
+      <stop offset="1" stop-color="#17266F" />
+    </linearGradient>
+    <linearGradient id="cardLeft" x1="252" y1="300" x2="472" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#E9F7FF" />
+    </linearGradient>
+    <linearGradient id="cardRight" x1="542" y1="300" x2="772" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" />
+      <stop offset="1" stop-color="#F3F7FF" />
+    </linearGradient>
+    <linearGradient id="lock" x1="618" y1="620" x2="793" y2="803" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#112E71" />
+      <stop offset="1" stop-color="#06123E" />
+    </linearGradient>
+    <filter id="outerShadow" x="48" y="58" width="928" height="928" filterUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="38" stdDeviation="46" flood-color="#09245A" flood-opacity="0.28" />
+    </filter>
+    <filter id="cardShadow" x="190" y="244" width="644" height="382" filterUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#0A2B68" flood-opacity="0.22" />
+    </filter>
+    <filter id="lockShadow" x="570" y="538" width="294" height="332" filterUnits="userSpaceOnUse"
+      color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#06123E" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <rect x="128" y="128" width="768" height="768" rx="196" fill="url(#bg)" filter="url(#outerShadow)" />
+
+  <path
+    d="M348 300H455C482.614 300 505 322.386 505 350V493C505 520.614 482.614 543 455 543H294C266.386 543 244 520.614 244 493V350C244 322.386 266.386 300 294 300H348Z"
+    fill="url(#cardLeft)" filter="url(#cardShadow)" />
+  <path
+    d="M569 300H730C757.614 300 780 322.386 780 350V493C780 520.614 757.614 543 730 543H569C541.386 543 519 520.614 519 493V350C519 322.386 541.386 300 569 300Z"
+    fill="url(#cardRight)" filter="url(#cardShadow)" />
+
+  <path d="M335 365H414" stroke="#123A7C" stroke-width="32" stroke-linecap="round" />
+  <path d="M374 365V478" stroke="#123A7C" stroke-width="32" stroke-linecap="round" />
+  <path d="M329 432H419" stroke="#123A7C" stroke-width="32" stroke-linecap="round" />
+  <path d="M620 473L657 370C662.757 353.942 685.463 353.931 691.236 369.983L728 473" stroke="#123A7C" stroke-width="34"
+    stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M638 424H710" stroke="#123A7C" stroke-width="30" stroke-linecap="round" />
+
+  <path d="M336 631C383 694 463 733 554 724C612 718 663 693 702 657" stroke="#FFFFFF" stroke-width="44"
+    stroke-linecap="round" />
+  <path d="M686 651L760 647L738 718" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"
+    stroke-linejoin="round" />
+  <path d="M691 392C645 329 565 290 474 299C416 305 365 330 326 366" stroke="#BDF6FF" stroke-width="44"
+    stroke-linecap="round" />
+  <path d="M342 372L268 376L290 305" stroke="#BDF6FF" stroke-width="44" stroke-linecap="round"
+    stroke-linejoin="round" />
+
+  <g filter="url(#lockShadow)">
+    <path
+      d="M628 671C628 637.863 654.863 611 688 611H710C743.137 611 770 637.863 770 671V713H728V671C728 661.059 719.941 653 710 653H688C678.059 653 670 661.059 670 671V713H628V671Z"
+      fill="white" />
+    <rect x="596" y="696" width="206" height="156" rx="44" fill="url(#lock)" />
+    <circle cx="699" cy="764" r="23" fill="#2BE7C8" />
+    <path d="M699 783V811" stroke="#2BE7C8" stroke-width="18" stroke-linecap="round" />
+  </g>
+</svg>

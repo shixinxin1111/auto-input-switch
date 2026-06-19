@@ -1,6 +1,6 @@
 [package]
 name = "auto-input-switch"
-version = "0.1.0"
+version = "1.0.0"
 description = "A macOS input source switcher built with Tauri"
 authors = ["bytedance"]
 edition = "2021"

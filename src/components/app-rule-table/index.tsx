@@ -1,4 +1,6 @@
-import { Card, Select, Space, Table, Typography } from '@arco-design/web-react';
+import { useMemo, useState } from 'react';
+import { Button, Card, Empty, Modal, Popconfirm, Select, Space, Table, Typography } from '@arco-design/web-react';
+import { IconDelete, IconPlus } from '@arco-design/web-react/icon';
 import type { TableColumnProps } from '@arco-design/web-react';
 import type { AppConfig, AppRule, InputSource, InstalledApp } from '../../types';
 
@@ -17,10 +19,33 @@ export function AppRuleTable({
   inputSources,
   onChange,
 }: AppRuleTableProps) {
-  const ruleMap = new Map(config.appRules.map((rule) => [rule.bundleId, rule]));
+  const [pickerVisible, setPickerVisible] = useState(false);
+  const [selectedBundleId, setSelectedBundleId] = useState<string>();
 
-  const setAppInputSource = (app: InstalledApp, inputSourceId?: string) => {
-    const remainingRules = config.appRules.filter((rule) => rule.bundleId !== app.bundleId);
+  const installedAppMap = useMemo(
+    () => new Map(installedApps.map((app) => [app.bundleId, app])),
+    [installedApps],
+  );
+  const selectedRules = useMemo(
+    () =>
+      config.appRules
+        .filter((rule) => rule.enabled)
+        .map((rule) => {
+          const installedApp = installedAppMap.get(rule.bundleId);
+          return {
+            ...rule,
+            appName: installedApp?.appName || rule.appName,
+          };
+        }),
+    [config.appRules, installedAppMap],
+  );
+  const selectableApps = useMemo(() => {
+    const selectedBundleIds = new Set(config.appRules.map((rule) => rule.bundleId));
+    return installedApps.filter((app) => !selectedBundleIds.has(app.bundleId));
+  }, [config.appRules, installedApps]);
+
+  const setAppInputSource = (rule: AppRule, inputSourceId?: string) => {
+    const remainingRules = config.appRules.filter((item) => item.bundleId !== rule.bundleId);
 
     if (!inputSourceId) {
       onChange({ ...config, appRules: remainingRules });
@@ -28,15 +53,48 @@ export function AppRuleTable({
     }
 
     const nextRule: AppRule = {
-      bundleId: app.bundleId,
-      appName: app.appName,
+      ...rule,
       inputSourceId,
       enabled: true,
     };
     onChange({ ...config, appRules: [...remainingRules, nextRule] });
   };
 
-  const columns: TableColumnProps<InstalledApp>[] = [
+  const addSelectedApp = () => {
+    const selectedApp = selectableApps.find((app) => app.bundleId === selectedBundleId);
+    if (!selectedApp) {
+      return;
+    }
+
+    const fallbackInputSourceId = config.defaultInputSourceId || inputSources[0]?.id;
+    if (!fallbackInputSourceId) {
+      return;
+    }
+
+    onChange({
+      ...config,
+      appRules: [
+        ...config.appRules,
+        {
+          bundleId: selectedApp.bundleId,
+          appName: selectedApp.appName,
+          inputSourceId: fallbackInputSourceId,
+          enabled: true,
+        },
+      ],
+    });
+    setPickerVisible(false);
+    setSelectedBundleId(undefined);
+  };
+
+  const removeRule = (rule: AppRule) => {
+    onChange({
+      ...config,
+      appRules: config.appRules.filter((item) => item.bundleId !== rule.bundleId),
+    });
+  };
+
+  const columns: TableColumnProps<AppRule>[] = [
     {
       title: '应用程序',
       dataIndex: 'appName',
@@ -53,9 +111,7 @@ export function AppRuleTable({
       width: 280,
       render: (_, record) => (
         <Select
-          allowClear
-          placeholder="跟随全局规则"
-          value={ruleMap.get(record.bundleId)?.inputSourceId}
+          value={record.inputSourceId}
           onChange={(inputSourceId) => setAppInputSource(record, inputSourceId)}
         >
           {inputSources.map((source) => (
@@ -66,29 +122,78 @@ export function AppRuleTable({
         </Select>
       ),
     },
+    {
+      title: '',
+      width: 56,
+      render: (_, record) => (
+        <Popconfirm title="删除这条 APP 规则？" onOk={() => removeRule(record)}>
+          <Button size="mini" status="danger" type="text" icon={<IconDelete />} />
+        </Popconfirm>
+      ),
+    },
   ];
 
   return (
     <Card className="panel-card" bordered={false}>
-      <Space direction="vertical" size={16} style={{ width: '100%' }}>
+      <Space direction="vertical" size={12} style={{ width: '100%' }}>
         <Space align="center" style={{ justifyContent: 'space-between', width: '100%' }}>
           <div>
             <Typography.Title heading={6}>APP 固定输入法</Typography.Title>
-            <Typography.Text type="secondary">
-              未选择时使用全局规则；全局也未设置时不处理。
-            </Typography.Text>
           </div>
+          <Button
+            type="primary"
+            size="small"
+            icon={<IconPlus />}
+            disabled={!inputSources.length}
+            onClick={() => setPickerVisible(true)}
+          >
+            添加 APP
+          </Button>
         </Space>
 
         <Table
           rowKey="bundleId"
           columns={columns}
-          data={installedApps}
+          data={selectedRules}
           loading={installedAppsLoading}
-          pagination={{ pageSize: 12, sizeCanChange: true }}
-          noDataElement="未找到已安装 APP"
+          pagination={false}
+          noDataElement={<Empty description="还没有单独指定的 APP" />}
         />
       </Space>
+
+      <Modal
+        title="添加 APP"
+        visible={pickerVisible}
+        okText="添加"
+        cancelText="取消"
+        unmountOnExit
+        okButtonProps={{ disabled: !selectedBundleId }}
+        onOk={addSelectedApp}
+        onCancel={() => {
+          setPickerVisible(false);
+          setSelectedBundleId(undefined);
+        }}
+      >
+        <Select
+          showSearch
+          loading={installedAppsLoading}
+          placeholder="搜索已安装 APP"
+          value={selectedBundleId}
+          onChange={setSelectedBundleId}
+          filterOption={(inputValue, option) => {
+            const optionProps = option as { props?: { children?: string } };
+            return String(optionProps.props?.children || '')
+              .toLowerCase()
+              .includes(inputValue.toLowerCase());
+          }}
+        >
+          {selectableApps.map((app) => (
+            <Select.Option key={app.bundleId} value={app.bundleId}>
+              {app.appName}
+            </Select.Option>
+          ))}
+        </Select>
+      </Modal>
     </Card>
   );
 }
