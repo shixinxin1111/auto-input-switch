@@ -1,7 +1,48 @@
-# Tauri + React + Typescript
+# 自动切换输入法
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+一个 macOS 菜单栏应用，用来按全局规则或指定 App 规则自动切换输入法。
 
-## Recommended IDE Setup
+它适合这类场景：希望大多数应用固定使用某个输入法，同时又能给浏览器、编辑器、聊天软件等单独指定不同输入法；当系统在密码框中临时切到 ABC 后，离开密码框时也会尝试恢复到你设置的输入法。
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+## 功能
+
+- 全局默认输入法：没有单独规则的 App 会使用全局输入法。
+- App 固定输入法：通过“添加 App”选择已安装应用，并为它指定输入法。
+- 规则优先级：App 专属规则 > 全局规则 > 系统默认逻辑。
+- 密码框恢复：进入密码框时尊重系统切换，离开密码框后尝试恢复指定输入法。
+- 菜单栏常驻：启动后不显示在程序坞，只保留顶部菜单栏图标。
+- 左右键分离：左键点击菜单栏图标只打开主窗口，右键显示设置、暂停和退出菜单。
+
+## 技术栈
+
+- Tauri 2
+- React
+- TypeScript
+- Rust
+- pnpm
+- Arco Design
+
+## 开发
+
+```bash
+pnpm install
+pnpm tauri:dev
+```
+
+## 打包
+
+当前项目只面向 macOS 打包：
+
+```bash
+pnpm tauri:build
+```
+
+打包产物会生成在：
+
+```text
+src-tauri/target/release/bundle/
+```
+
+## 权限说明
+
+自动切换输入法需要 macOS 辅助功能权限。首次启动后，请在系统设置中允许本 App 使用辅助功能权限；如果重装后权限状态没有刷新，可以在应用内点击“重新授权”清理旧授权并重新添加。
