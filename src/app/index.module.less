@@ -1,0 +1,87 @@
+.shell {
+  min-height: 100vh;
+  background: #f3f5f8;
+}
+
+.sider {
+  padding: 28px 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%);
+  border-right: 1px solid rgba(29, 33, 41, 0.08);
+}
+
+.logoBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #168cff 0%, #0057ff 100%);
+  box-shadow: 0 16px 34px rgba(0, 87, 255, 0.26);
+}
+
+.sideHint {
+  margin-top: 40px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(22, 140, 255, 0.08);
+  line-height: 1.7;
+}
+
+.content {
+  padding: 28px 34px;
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f3f5f8;
+}
+
+:global(.panel-card) {
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(29, 33, 41, 0.08);
+}
+
+:global(.mono-text) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+}
+
+:global(.app-name-icon) {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  color: #165dff;
+  font-size: 14px;
+  font-weight: 700;
+  background: #eef3ff;
+}
