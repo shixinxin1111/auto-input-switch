@@ -1,5 +1,9 @@
 import { Button, Card, Space, Tag, Typography } from "@arco-design/web-react";
-import { IconRefresh, IconSettings, IconSync } from "@arco-design/web-react/icon";
+import {
+  IconRefresh,
+  IconSettings,
+  IconSync,
+} from "@arco-design/web-react/icon";
 import type { AccessibilityStatus } from "../../types";
 
 interface PermissionCardProps {

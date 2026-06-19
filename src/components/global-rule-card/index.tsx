@@ -1,5 +1,11 @@
-import { Card, Select, Space, Switch, Typography } from '@arco-design/web-react';
-import type { AppConfig, InputSource } from '../../types';
+import {
+  Card,
+  Select,
+  Space,
+  Switch,
+  Typography,
+} from "@arco-design/web-react";
+import type { AppConfig, InputSource } from "../../types";
 
 interface GlobalRuleCardProps {
   config: AppConfig;
@@ -16,8 +22,11 @@ export function GlobalRuleCard({
 }: GlobalRuleCardProps) {
   return (
     <Card className="panel-card" bordered={false}>
-      <Space direction="vertical" size={8} style={{ width: '100%' }}>
-        <Space align="center" style={{ justifyContent: 'space-between', width: '100%' }}>
+      <Space direction="vertical" size={8} style={{ width: "100%" }}>
+        <Space
+          align="center"
+          style={{ justifyContent: "space-between", width: "100%" }}
+        >
           <div>
             <Typography.Text bold>全局规则</Typography.Text>
           </div>
@@ -39,7 +48,10 @@ export function GlobalRuleCard({
           placeholder="选择默认输入法"
           value={config.defaultInputSourceId || undefined}
           onChange={(defaultInputSourceId) =>
-            onChange({ ...config, defaultInputSourceId: defaultInputSourceId || null })
+            onChange({
+              ...config,
+              defaultInputSourceId: defaultInputSourceId || null,
+            })
           }
         >
           {inputSources.map((source) => (
