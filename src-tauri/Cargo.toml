@@ -1,6 +1,6 @@
 [package]
 name = "auto-input-switch"
-version = "1.0.0"
+version = "1.0.1"
 description = "A macOS input source switcher built with Tauri"
 authors = ["bytedance"]
 edition = "2021"
@@ -28,3 +28,4 @@ core-foundation = "0.10"
 core-graphics = "0.25"
 objc = "0.2"
 plist = "1"
+tauri-plugin-autostart = "2"

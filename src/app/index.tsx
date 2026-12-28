@@ -1,16 +1,25 @@
 import { Button, Layout, Message, Spin, Typography } from '@arco-design/web-react';
 import { IconRefresh } from '@arco-design/web-react/icon';
 import { AppRuleTable } from '../components/app-rule-table';
+import { GeneralSettingsCard } from '../components/general-settings-card';
 import { GlobalRuleCard } from '../components/global-rule-card';
 import { PermissionCard } from '../components/permission-card';
 import { useAccessibilityStatus } from '../hooks/use-accessibility-status';
 import { useAppConfig } from '../hooks/use-app-config';
+import { useAutostart } from '../hooks/use-autostart';
 import { useInstalledApps } from '../hooks/use-installed-apps';
 import { useInputSources } from '../hooks/use-input-sources';
 import styles from './index.module.less';
 
 export function App() {
   const { config, loading: configLoading, saving, refresh: refreshConfig, persist } = useAppConfig();
+  const {
+    enabled: autostartEnabled,
+    loading: autostartLoading,
+    updating: autostartUpdating,
+    refresh: refreshAutostart,
+    update: updateAutostart,
+  } = useAutostart();
   const {
     inputSources,
     loading: inputSourceLoading,
@@ -36,6 +45,7 @@ export function App() {
       refreshInputSources(),
       refreshPermission(),
       refreshInstalledApps(),
+      refreshAutostart(),
     ]);
     Message.success('状态已刷新');
   };
@@ -68,6 +78,11 @@ export function App() {
             onRefresh={refreshPermission}
             onOpenSettings={openSettings}
             onResetPermission={resetPermission}
+          />
+          <GeneralSettingsCard
+            autostartEnabled={autostartEnabled}
+            autostartLoading={autostartLoading || autostartUpdating}
+            onAutostartChange={updateAutostart}
           />
           <GlobalRuleCard
             config={config}
